@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "dotenv/config.js";
 import jwt from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
 

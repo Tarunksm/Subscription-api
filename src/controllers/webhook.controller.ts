@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "dotenv/config.js";
 import { Request, Response, NextFunction } from "express";
 import stripe from "../lib/stripe.js";
 import prisma from "../lib/prisma.js";
