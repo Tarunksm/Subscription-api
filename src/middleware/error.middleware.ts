@@ -6,6 +6,11 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction,
 ) => {
-  console.log(error);
-  res.status(500).send("Something went wrong");
+  console.error("🔥🔥🔥 ERROR HANDLER:", error);
+  console.error("🔥 MESSAGE:", error.message);
+  console.error("🔥 STACK:", error.stack);
+
+  res.status(500).json({
+    message: error.message,
+  });
 };
