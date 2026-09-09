@@ -8,19 +8,33 @@ export const createSubscription = async (
   next: NextFunction,
 ) => {
   try {
+    console.log("🔥 createSubscription reached");
+    console.log("body:", req.body);
+    console.log("user:", req.user);
+
     const userId = req.user?.userId;
     const { planId } = req.body;
+
+    console.log("userId:", userId);
+    console.log("planId:", planId);
+
     const plan = await prisma.plan.findUnique({
       where: {
         id: planId,
       },
     });
+
+    console.log("plan:", plan);
+
     if (!plan) {
       return res.status(404).json({
         message: "Plan not found",
       });
     }
+
     if (plan.price === 0) {
+      console.log("🟢 Free plan detected");
+
       const subscription = await prisma.subscription.create({
         data: {
           userId,
@@ -28,11 +42,17 @@ export const createSubscription = async (
           status: "Active",
         },
       });
+
+      console.log("subscription created:", subscription);
+
       return res.status(200).json({
         message: "You are currently on free plan",
         subscription,
       });
     }
+
+    console.log("💳 Pro plan detected");
+
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       line_items: [
@@ -48,11 +68,13 @@ export const createSubscription = async (
         planId: planId.toString(),
       },
     });
+
     res.status(201).json({
       message: "Session created",
       url: session.url,
     });
   } catch (error) {
+    console.error("❌ SUBSCRIPTION ERROR:", error);
     next(error);
   }
 };

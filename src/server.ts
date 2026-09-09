@@ -4,6 +4,7 @@ import authRouter from "./routes/auth.route.js";
 import planRouter from "./routes/plan.routes.js";
 import { stripeWebhook } from "./controllers/webhook.controller.js";
 import { createSubscription } from "./controllers/subscription.controller.js";
+import { authMiddleware } from "./middleware/auth.middleware.js";
 
 const app = express();
 
@@ -16,7 +17,7 @@ app.post(
 app.use(express.json());
 app.use("/auth", authRouter);
 app.use("/plans", planRouter);
-app.post("/subscriptions", createSubscription);
+app.post("/subscriptions", authMiddleware, createSubscription);
 
 app.use(errorHandler);
 
