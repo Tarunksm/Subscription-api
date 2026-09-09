@@ -11,8 +11,8 @@ const router = express.Router();
 
 router.get("/", getPlans);
 
-router.post("/", validate(planSchema), createFreePlan);
+router.post("/", createFreePlan);
 
-router.post("/pro", validate(planSchema), createProPlan);
+router.post("/pro", createProPlan);
 
 export default router;
