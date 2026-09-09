@@ -22,5 +22,3 @@ app.post("/subscriptions", authMiddleware, createSubscription);
 app.use(errorHandler);
 
 app.listen(3000, () => console.log("Listening on port 3000"));
-
-//eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc4ODk5MDQ4NCwiZXhwIjoxNzg4OTk0MDg0fQ.RD2kqfAukBS8dyctfAegI6L0ckBrbhKsg_zdYgc2VCE

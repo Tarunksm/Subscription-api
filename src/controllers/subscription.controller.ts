@@ -61,8 +61,8 @@ export const createSubscription = async (
           quantity: 1,
         },
       ],
-      success_url: "Enter your URL here",
-      cancel_url: "Enter your URL here",
+      success_url: "https://example.com/success",
+      cancel_url: "https://example.com/cancel",
       metadata: {
         userId: userId.toString(),
         planId: planId.toString(),
