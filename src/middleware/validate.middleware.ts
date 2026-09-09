@@ -1,5 +1,4 @@
 import { Request, Response, NextFunction } from "express";
-import { error } from "node:console";
 import { z } from "zod";
 
 export const validate = (schema: z.ZodSchema) => {
@@ -11,6 +10,6 @@ export const validate = (schema: z.ZodSchema) => {
         error: result.error,
       });
     }
-    next(error);
+    next();
   };
 };

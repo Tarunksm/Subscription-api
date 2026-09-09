@@ -13,6 +13,6 @@ router.get("/", getPlans);
 
 router.post("/", validate(planSchema), createFreePlan);
 
-router.post("/", validate(planSchema), createProPlan);
+router.post("/pro", validate(planSchema), createProPlan);
 
 export default router;
